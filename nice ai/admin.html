@@ -1,0 +1,39 @@
+<!-- admin.html (এডমিন প্যানেল) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    
+    <!-- দোকানের তথ্য -->
+    <div class="section">
+        <h2>Shop Information</h2>
+        <input type="text" id="shopName" placeholder="দোকানের নাম">
+        <input type="text" id="shopLogo" placeholder="লোগো URL">
+        <input type="text" id="facebookLink" placeholder="Facebook Link">
+        <input type="text" id="instagramLink" placeholder="Instagram Link">
+        <button onclick="saveShopInfo()">Save</button>
+    </div>
+
+    <!-- Inventory Management -->
+    <div class="section">
+        <h2>Inventory</h2>
+        <input type="text" id="productName" placeholder="পণ্যের নাম">
+        <input type="number" id="productPrice" placeholder="দাম">
+        <input type="number" id="productQty" placeholder="পরিমাণ">
+        <button onclick="addProduct()">Add Product</button>
+        <div id="productList"></div>
+    </div>
+
+    <!-- Sales Report -->
+    <div class="section">
+        <h2>Sales Report</h2>
+        <div id="salesReport"></div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

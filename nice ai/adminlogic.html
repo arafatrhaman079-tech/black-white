@@ -1,0 +1,25 @@
+// admin.js (এডমিন প্যানেল লজিক)
+function saveShopInfo() {
+    let shopData = {
+        name: document.getElementById('shopName').value,
+        logo: document.getElementById('shopLogo').value,
+        facebook: document.getElementById('facebookLink').value,
+        instagram: document.getElementById('instagramLink').value
+    };
+    localStorage.setItem('shopData', JSON.stringify(shopData));
+    alert('Shop information saved!');
+}
+
+function addProduct() {
+    let product = {
+        name: document.getElementById('productName').value,
+        price: document.getElementById('productPrice').value,
+        qty: document.getElementById('productQty').value,
+        id: Date.now()
+    };
+    let products = JSON.parse(localStorage.getItem('products')) || [];
+    products.push(product);
+    localStorage.setItem('products', JSON.stringify(products));
+    alert('Product added!');
+    document.getElementById('productName').value = '';
+}

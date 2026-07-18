@@ -1,0 +1,24 @@
+// app.js (মেইন ওয়েবসাইট লজিক)
+let shopData = JSON.parse(localStorage.getItem('shopData')) || {};
+let products = JSON.parse(localStorage.getItem('products')) || [];
+
+// লোড করার সময় শপ তথ্য দেখান
+window.onload = function() {
+    document.getElementById('shopName').textContent = shopData.name || 'My Shop';
+    displayProducts();
+};
+
+function displayProducts() {
+    let html = '';
+    products.forEach(product => {
+        html += `
+            <div class="product">
+                <h3>${product.name}</h3>
+                <p>Price: ${product.price}</p>
+                <p>Stock: ${product.qty}</p>
+                <button onclick="addToCart('${product.name}')">কিনুন</button>
+            </div>
+        `;
+    });
+    document.getElementById('productContainer').innerHTML = html;
+}
